@@ -40,6 +40,11 @@ summaryLength = 60
     url = "/running/"
     weight = 10
   [[menu.main]]
+    identifier = "working"
+    name = "일하는 방식"
+    url = "/working/"
+    weight = 20
+  [[menu.main]]
     identifier = "tags"
     name = "태그"
     url = "/tags/"
