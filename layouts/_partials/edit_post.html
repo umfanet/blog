@@ -1,0 +1,20 @@
+{{- /* 주인 전용 수정·삭제 버튼. 평소엔 숨김. 아무 페이지에서 ?owner=on 으로 한 번 켜면 그 브라우저에만 보인다(?owner=off 로 끔). 실제 수정·삭제는 GitHub 로그인 권한으로만 된다. */ -}}
+{{- with .File -}}
+{{- $path := printf "content/%s" (replace .Path "\\" "/") -}}
+<span class="owner-tools" hidden>
+  &nbsp;|&nbsp;<a href="https://github.com/umfanet/blog/edit/main/{{ $path }}" rel="noopener" target="_blank">✏️ 수정</a>
+  &nbsp;<a href="https://github.com/umfanet/blog/delete/main/{{ $path }}" rel="noopener" target="_blank" onclick="return confirm('이 글을 삭제하는 화면으로 갈까요? (GitHub에서 Commit을 눌러야 실제로 지워져요)')">🗑️ 삭제</a>
+</span>
+<script>
+(function () {
+  try {
+    var q = new URLSearchParams(location.search).get('owner');
+    if (q === 'on') localStorage.setItem('umfaOwner', '1');
+    if (q === 'off') localStorage.removeItem('umfaOwner');
+    if (localStorage.getItem('umfaOwner') === '1') {
+      document.querySelectorAll('.owner-tools').forEach(function (el) { el.hidden = false; });
+    }
+  } catch (e) {}
+})();
+</script>
+{{- end -}}
